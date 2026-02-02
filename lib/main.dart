@@ -8,16 +8,38 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key}); // constructor
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Movie App',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: HomeScreen(),
       debugShowCheckedModeBanner: false,
+      title: 'Movie App',
+
+      // 🎨 THEME ADDED AS PER ASSIGNMENT
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.deepPurple,
+          brightness: Brightness.dark, // dark theme look
+        ),
+
+        scaffoldBackgroundColor: Colors.black,
+
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.deepPurple,
+          foregroundColor: Colors.white,
+        ),
+
+        textTheme: const TextTheme(
+          bodyMedium: TextStyle(color: Colors.white),
+          titleLarge: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+
+        useMaterial3: true,
+      ),
+
+      home: const HomeScreen(),
     );
   }
 }

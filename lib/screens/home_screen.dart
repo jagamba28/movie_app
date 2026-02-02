@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/models/Movie.dart';
 import 'package:movie_app/widgets/movie_card.dart';
+import 'package:movie_app/screens/movie_details_screen.dart'; // ✅ Fixed import
 
 final List<Movie> movies = [
   Movie(
@@ -44,19 +45,32 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Movies"),
         centerTitle: true,
-        backgroundColor: Colors.deepPurple[100],
       ),
-      body: GridView.builder(
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, // columns in the grid
-          childAspectRatio: 0.7, // width to height ratio of each grid item
-          crossAxisSpacing: 10, // horizontal space between grid items
-          mainAxisSpacing: 10, // vertical space between grid items
+      body: Padding(
+        padding: const EdgeInsets.all(10),
+        child: GridView.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            childAspectRatio: 0.7,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+          ),
+          itemCount: movies.length,
+          itemBuilder: (context, index) {
+            return GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        MovieDetailsScreen(movie: movies[index]), // ✅ Fixed class
+                  ),
+                );
+              },
+              child: MovieCard(movie: movies[index]),
+            );
+          },
         ),
-        itemCount: movies.length,
-        itemBuilder: (context, index) {
-          return MovieCard(movie: movies[index]);
-        },
       ),
     );
   }

@@ -34,19 +34,22 @@ class MovieDetailsScreen extends StatelessWidget {
             ),
           ),
 
-          // Movie poster
+          // Movie poster with Hero animation
           Center(
-            child: Card(
-              elevation: 10,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Image.network(
-                movie.imageUrl,
-                width: 200,
-                height: 300,
-                fit: BoxFit.cover,
+            child: Hero(
+              tag: movie.title, // ✅ Same tag as in MovieCard
+              child: Card(
+                elevation: 10,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.network(
+                  movie.imageUrl,
+                  width: 200,
+                  height: 300,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),

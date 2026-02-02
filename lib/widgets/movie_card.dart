@@ -19,18 +19,33 @@ class MovieCard extends StatelessWidget {
         );
       },
       child: Card(
-        clipBehavior:
-            Clip.antiAlias, // Ensures the image is clipped to the card's border
+        clipBehavior: Clip.antiAlias, // Ensures the image is clipped to the card's border
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-
           children: [
-            Expanded(child: Image.network(movie.imageUrl, fit: BoxFit.cover)),
+            // ✅ Hero animation added here
+            Expanded(
+              child: Hero(
+                tag: movie.title, // Unique Hero tag for each movie
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(10)), // smooth corners
+                  child: Image.network(
+                    movie.imageUrl,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
             Padding(
-              padding: EdgeInsetsGeometry.only(top: 8.0, bottom: 8.0),
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
               child: Text(
                 movie.title,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                    fontSize: 16, fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
             ),
